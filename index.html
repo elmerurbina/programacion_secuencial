@@ -171,6 +171,97 @@
       font-weight: bold;
     }
 
+    /* === Animaciones Espectaculares de Transición === */
+
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.slide-left {
+  animation: slideLeft 0.9s ease forwards;
+}
+
+.slide-right {
+  animation: slideRight 0.9s ease forwards;
+}
+
+.zoom-in {
+  animation: zoomIn 1s ease forwards;
+}
+
+.fade-up {
+  animation: fadeUp 1.1s ease forwards;
+}
+
+.fade-down {
+  animation: fadeDown 1.1s ease forwards;
+}
+
+/* === Keyframes === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Efectos suaves adicionales === */
+.slide {
+  transition: all 0.6s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.slide.fade-in,
+.slide.slide-left,
+.slide.slide-right,
+.slide.zoom-in,
+.slide.fade-up,
+.slide.fade-down {
+  opacity: 1;
+  transform: none;
+}
+
+/* Luces tipo "landing" */
+h1, h2, h3 {
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 10px rgba(26,35,126,0.4); }
+  to { text-shadow: 0 0 25px rgba(26,35,126,0.8); }
+}
+
+/* Parallax suave */
+body {
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+
     @media (max-width: 768px) {
       .slide {
         padding: 5vw;
@@ -480,21 +571,25 @@
 
     <div class="page-number">6</div>
   </div>
-  <script>
+
+ <script>
 document.addEventListener("DOMContentLoaded", () => {
   const slides = document.querySelectorAll(".slide");
   let current = 0;
 
-  // Muestra una diapositiva con animación
   function showSlide(index, direction = "fade") {
     slides.forEach((slide, i) => {
       slide.style.display = "none";
-      slide.classList.remove("fade-in", "slide-left", "slide-right");
+      slide.classList.remove("fade-in", "slide-left", "slide-right", "zoom-in", "fade-up", "fade-down");
     });
 
     const slide = slides[index];
     slide.style.display = "flex";
-    slide.classList.add(direction === "left" ? "slide-left" : direction === "right" ? "slide-right" : "fade-in");
+
+    // Selecciona una animación diferente por índice (variedad visual)
+    const animations = ["fade-in", "slide-left", "slide-right", "zoom-in", "fade-up", "fade-down"];
+    const animation = animations[index % animations.length];
+    slide.classList.add(animation);
   }
 
   // Navegación con teclado
@@ -521,10 +616,23 @@ document.addEventListener("DOMContentLoaded", () => {
     current = prev;
   }
 
+  // Parallax al mover el mouse
+  document.addEventListener("mousemove", (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 10;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+    slides[current].style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Reset parallax al salir del área
+  document.addEventListener("mouseleave", () => {
+    slides[current].style.transform = `translate(0, 0)`;
+  });
+
   // Inicializa la primera
   showSlide(current);
 });
 </script>
+
 
 </body>
 </html>
